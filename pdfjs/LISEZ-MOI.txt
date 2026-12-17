@@ -1,0 +1,1 @@
+pdf.js 4.10.38 (Mozilla, licence Apache 2.0), version « legacy » : lecture du texte des PDF dans MYL.
