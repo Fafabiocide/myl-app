@@ -3,6 +3,9 @@
 <head>
   <base href="/myl-app/">
   <meta charset="UTF-8">
+  <!-- Ce que la page a le droit de charger ou d'exécuter : MYL lui-même, Google (connexion, Gmail),
+       le serveur de synchro et les polices de secours. Tout le reste est bloqué (code injecté compris). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' data: blob: https://wdzknfqcliiaggjqfgny.supabase.co https://gmail.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="MYL – Manage Your Life : tous tes services et tes papiers, rangés par catégories, chiffrés sur ton appareil.">
   <meta name="theme-color" content="#2453D6">
@@ -22,10 +25,7 @@
 </head>
 <body>
   <div id="chargement"><img class="logo" src="icons/Icon-192.png" alt="MYL">Ouverture de ton MYL…</div>
-  <script>
-    // Le message de chargement disparaît dès que l'appli s'affiche.
-    window.addEventListener('flutter-first-frame', () => document.getElementById('chargement')?.remove());
-  </script>
+  <script src="chargement.js"></script>
   <script src="biometrie.js"></script>
   <script src="pdf-texte.js"></script>
   <script src="ocr.js"></script>
